@@ -30,7 +30,21 @@ bool    disk_sanity_check(Disk *disk, size_t blocknum, const char *data);
  *              on failure).
  **/
 Disk *  disk_open(const char *path, size_t blocks) {
-    return NULL;
+    if(blocks > 16){
+        return NULL;
+    }
+    if(strcmp(path+strlen(path) - 6, ".image")) {
+        return NULL;
+    }
+    int fd = open(path, O_RDWR | O_CREAT, S_IRWXU);
+
+    Disk * disk = (Disk *)malloc(sizeof(Disk));
+    disk->fd = fd;
+    disk->blocks = blocks;
+    disk->reads = 0;
+    disk->writes = 0;
+
+    return disk;
 }
 
 /**
@@ -46,8 +60,13 @@ Disk *  disk_open(const char *path, size_t blocks) {
  */
 void    disk_close(Disk *disk) {
     // Report number of disk reads and writes
-    printf("%lu disk block reads\n", 0L);
-    printf("%lu disk block writes\n", 0L);
+    if(!disk) {
+        return;
+    }
+    close(disk->fd);
+    printf("%lu disk block reads\n", disk->reads);
+    printf("%lu disk block writes\n", disk->writes);
+    free(disk);
 }
 
 /**
@@ -68,6 +87,18 @@ void    disk_close(Disk *disk) {
  *              (BLOCK_SIZE on success, DISK_FAILURE on failure).
  **/
 ssize_t disk_read(Disk *disk, size_t block, char *data) {
+    if(!disk_sanity_check(disk, block, data)) {
+        return DISK_FAILURE;
+    }
+    int ret = lseek(disk->fd, block * BLOCK_SIZE, SEEK_SET);
+    if(ret == -1) {
+        return DISK_FAILURE;
+    }
+    if(read(disk->fd, data,  BLOCK_SIZE)){
+        
+        disk->reads += 1;
+        return BLOCK_SIZE;
+    }
     return DISK_FAILURE;
 }
 
@@ -89,6 +120,16 @@ ssize_t disk_read(Disk *disk, size_t block, char *data) {
  *              (BLOCK_SIZE on success, DISK_FAILURE on failure).
  **/
 ssize_t disk_write(Disk *disk, size_t block, char *data) {
+    if(!disk_sanity_check(disk, block, data)) {
+        return DISK_FAILURE;
+    }
+    if(lseek(disk->fd, block * BLOCK_SIZE, SEEK_SET) == -1){
+        return DISK_FAILURE;
+    }
+    if(write(disk->fd, data, BLOCK_SIZE) != -1) {
+        disk->writes +=1;
+        return BLOCK_SIZE;
+    }
     return DISK_FAILURE;
 }
 
@@ -111,7 +152,13 @@ ssize_t disk_write(Disk *disk, size_t block, char *data) {
  *              (true for safe, false for unsafe).
  **/
 bool    disk_sanity_check(Disk *disk, size_t block, const char *data) {
-    return false;
+    if(!disk || !data) {
+        return false;
+    }
+    if(block >= disk->blocks) {
+        return false;
+    }
+    return true;
 }
 
 /* vim: set expandtab sts=4 sw=4 ts=8 ft=c: */
