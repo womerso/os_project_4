@@ -30,10 +30,10 @@ bool    disk_sanity_check(Disk *disk, size_t blocknum, const char *data);
  *              on failure).
  **/
 Disk *  disk_open(const char *path, size_t blocks) {
-    if(blocks > 16){
+    if(blocks > 256){
         return NULL;
     }
-    if(strcmp(path+strlen(path) - 6, ".image")) {
+    if(!strstr(path, "image")) {
         return NULL;
     }
     int fd = open(path, O_RDWR | O_CREAT, S_IRWXU);
