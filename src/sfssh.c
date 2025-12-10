@@ -250,7 +250,9 @@ bool copyin(FileSystem *fs, const char *path, size_t inode_number) {
         }
     }
     printf("%lu bytes copied\n", offset);
+    // printf("CLOSING STREAM\n");
     fclose(stream);
+    // printf("RETURNING TRUE\n");
     return true;
 }
 
