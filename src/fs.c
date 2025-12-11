@@ -522,7 +522,7 @@ ssize_t fs_write(FileSystem *fs, size_t inode_number, char *data, size_t length,
             bytes_to_write = min(length-bytes_written, BLOCK_SIZE);
             if(node->direct[starting_block] && disk_write(fs->disk, node->direct[starting_block], data+bytes_written+block_offset) == DISK_FAILURE) {
                 free(node);
-                debug("Couldn't write to block %d", node->direct[starting_block]);
+                // debug("Couldn't write to block %d", node->direct[starting_block]);
                 return -1;
             }
 
@@ -582,7 +582,7 @@ ssize_t fs_write(FileSystem *fs, size_t inode_number, char *data, size_t length,
             bytes_to_write = min(length-bytes_written, BLOCK_SIZE);
             if(disk_write(fs->disk, start.pointers[indir_block_idx], data+bytes_written) == DISK_FAILURE) {
                 free(node);
-                debug("(indir) Couldn't write to block %d", node->direct[indir_block_idx]);
+                // debug("(indir) Couldn't write to block %d", node->direct[indir_block_idx]);
                 return -1;
             }
             bytes_written += bytes_to_write;
