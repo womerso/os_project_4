@@ -1,0 +1,65 @@
+Source Code:
+  A. General:
+    1. Builds and cleans without warnings or errors:
+      Comments:
+      - 0.25 Had to fix Makefile to build unit_fs
+      Score: 0.0
+    2. Manages resources such as memory and files appropriately:
+      Score: 0.25
+    4. Is consistent, readable, and organized:
+      Score: 0.25
+    5. Has regular commits and submitted on-time:
+      Score: 0.25
+  B. Disk:
+    1. Open operation performs correctly:
+      Comments:
+      - 0.25 Unnecessary hardcode "blocks > 256"
+      - Should check if open, malloc fails
+      Score: 0.25
+    2. Close operation performs correctly:
+      Score: 0.25
+    3. Read operation performs correctly:
+      Score: 0.5
+    4. Write operation performs correctly:
+      Score: 0.5
+  C. File System:
+    1. Debug operation performs correctly:
+      Score: 1.0
+    2. Format operation performs correctly:
+      Score: 0.5
+    3. Mount operation performs correctly:
+      Comments:
+      - 0.25 Should check if calloc fails
+      Score: 0.5
+    4. Create operation performs correctly:
+      Comments:
+      - 0.25 Should check if disk_read, disk_write fails
+      Score: 0.5
+    5. Remove operation performs correctly:
+      Score: 0.75
+    6. Stat operation performs correctly:
+      Score: 0.25
+    7. Cat operation performs correctly:
+      Score: 0.75
+    8. Copyout operation performs correctly:
+      Score: 1.0
+    9. Copyin operation performs correctly:
+      Comments:
+      - 0.25 Should check if disk_write, save_inode fails
+      Score: 1.25
+
+Reflection:
+  A. Group Video Demonstration:
+    1. Exhibits reasonable audio and video quality:
+      Score: 0.25
+    2. Demonstrates library passing automated tests:
+      Score: 0.75
+    3. Explains what happens during open and read system calls:
+      Score: 0.5
+    4. Discusses errata, quirks, or unresolved issues:
+      Score: 0.25
+    5. Discusses what the group learned from the project:
+      Score: 0.25
+
+Total: 8.75 + 2.0 = 10.75
+
